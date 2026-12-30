@@ -1,7 +1,11 @@
+
 from sqlmodel import create_engine
 
-from quisentrax.core.config import Settings
+# ensure the models are imported before the create_db_and_tables() method runs
 
-settings = Settings()
-engine = create_engine(settings.database_url, echo=settings.debug)
+
+def create_database_engine(url: str, debug: bool = False):
+    return create_engine(
+        url, echo=debug, pool_pre_ping=True, connect_args={"check_same_thread": False}
+    )
 
