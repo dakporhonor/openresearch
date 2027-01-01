@@ -52,32 +52,32 @@ The Database migration is run using alembic. Some useful commands are:
 - Generate migration from model metadata
 
 ```bash
- uv run alembic revision --autogenerate -m "create research project tables"
+uv run alembic revision --autogenerate -m "create research project tables"
  ```
 
 - Apply migrations
 
 ```bash
- uv run alembic upgrade head
+uv run alembic upgrade head
  ```
 
 - Check current database migration version
 
 ```bash
- uv run alembic current
+uv run alembic current
  ```
 
 - View migration history
 
 ```bash
- uv run alembic history
+uv run alembic history
  ```
 
 - Roll back one migration
 
 ```bash
- uv run alembic downgrade -1
- ````
+uv run alembic downgrade -1
+ ```
 
 Start the development server:
 

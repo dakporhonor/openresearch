@@ -3,9 +3,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from quisentrax.core.config import get_settings
 from quisentrax.core.database import create_database_engine
-
-from ..core.config import get_settings
 
 
 @asynccontextmanager

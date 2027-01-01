@@ -3,6 +3,8 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
+import quisentrax.models  # noqa: F401
+
 # Import all model modules here so SQLModel registers their tables.
 # Example:
 # from quisentrax.models.research_project import ResearchProject
