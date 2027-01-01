@@ -13,5 +13,4 @@ def get_session(request: Request) -> Generator[Session, None, None]:
 
 
 DBSessionDep = Annotated[Session, Depends(get_session)]
-
 SettingsDep = Annotated[Settings, Depends(get_settings)]
