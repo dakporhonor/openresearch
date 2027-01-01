@@ -1,14 +1,10 @@
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
 import quisentrax.models  # noqa: F401
-
-# Import all model modules here so SQLModel registers their tables.
-# Example:
-# from quisentrax.models.research_project import ResearchProject
-from alembic import context
 from quisentrax.core.config import get_settings
 
 config = context.config
@@ -17,8 +13,8 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 settings = get_settings()
-
-config.set_main_option("sqlalchemy.url", settings.database_url)
+database_url = settings.database_url.render_as_string(hide_password=False)
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 target_metadata = SQLModel.metadata
 
