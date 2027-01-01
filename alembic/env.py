@@ -1,10 +1,10 @@
 from logging.config import fileConfig
 
+import quisentrax.models  # noqa: F401
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
-import quisentrax.models  # noqa: F401
 from quisentrax.core.config import get_settings
 
 config = context.config
