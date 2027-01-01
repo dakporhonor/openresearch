@@ -3,12 +3,11 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
-from alembic import context
-from quisentrax.core.config import get_settings
-
 # Import all model modules here so SQLModel registers their tables.
 # Example:
 # from quisentrax.models.research_project import ResearchProject
+from alembic import context
+from quisentrax.core.config import get_settings
 
 config = context.config
 
