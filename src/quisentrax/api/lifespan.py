@@ -11,7 +11,7 @@ from quisentrax.core.database import create_database_engine
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     settings = get_settings()
 
-    engine = create_database_engine(str(settings.database_url), debug=settings.debug)
+    engine = create_database_engine(settings.database_url, debug=settings.debug)
 
     app.state.engine = engine
     try:
