@@ -1,4 +1,4 @@
-from sqlalchemy import Engine, URL
+from sqlalchemy import URL, Engine
 from sqlmodel import create_engine
 
 
