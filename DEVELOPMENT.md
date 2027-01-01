@@ -6,10 +6,11 @@ This document describes how to set up, run, test, and contribute to the Quisentr
 
 Install:
 
-- Python 3.11 or later
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) (manages the project Python interpreter and environment)
 - Git
 - Docker Desktop or Docker Engine (required for database development)
+
+The project pins Python **3.15.3** in `.python-version` for local development. You do not need to install Python separately; `uv` can install the pinned interpreter. The package continues to support Python 3.11 and later.
 
 ## 2. Clone and Install
 
@@ -17,10 +18,29 @@ Install:
 git clone https://github.com/dakporhonor/openresearch.git
 cd openresearch
 
-uv sync
+# Install the exact Python version pinned in .python-version
+uv python install
+
+# Create/sync the project environment from the committed lockfile
+uv sync --locked
+
+# Confirm the interpreter selected for this project
+uv run python --version
 ```
 
 The repository URL and directory name will be updated following the repository rename.
+
+### Updating the Python development pin
+
+When intentionally changing the project's development Python version, run:
+
+```bash
+uv python pin 3.15.3
+uv python install
+uv sync
+```
+
+Commit the resulting `.python-version` change and any intentional `uv.lock` changes. Do not change `requires-python` in `pyproject.toml` as part of a development pin update unless the project's minimum supported Python version is being changed deliberately and separately.
 
 ## 3. Environment Configuration
 
@@ -53,31 +73,31 @@ The Database migration is run using alembic. Some useful commands are:
 
 ```bash
 uv run alembic revision --autogenerate -m "create research project tables"
- ```
+```
 
 - Apply migrations
 
 ```bash
 uv run alembic upgrade head
- ```
+```
 
 - Check current database migration version
 
 ```bash
 uv run alembic current
- ```
+```
 
 - View migration history
 
 ```bash
 uv run alembic history
- ```
+```
 
 - Roll back one migration
 
 ```bash
 uv run alembic downgrade -1
- ```
+```
 
 Start the development server:
 
