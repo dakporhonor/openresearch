@@ -1,14 +1,17 @@
-from functools import lru_cache
+from collections.abc import Generator
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Request
+from sqlmodel import Session
 
-from quisentrax.core.config import Settings
+from ..core.config import Settings, get_settings
 
 
-@lru_cache
-def get_settings() -> Settings:
-    return Settings()
+def get_session(request: Request) -> Generator[Session, None, None]:
+    with Session(request.app.state.engine) as session:
+        yield session
 
+
+DBSessionDep = Annotated[Session, Depends(get_session)]
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]

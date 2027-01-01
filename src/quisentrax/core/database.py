@@ -1,7 +1,10 @@
+from sqlalchemy import Engine, URL
 from sqlmodel import create_engine
 
-from quisentrax.core.config import Settings
 
-settings = Settings()
-engine = create_engine(settings.database_url, echo=settings.debug)
-
+def create_database_engine(url: URL | str, debug: bool = False) -> Engine:
+    return create_engine(
+        url,
+        echo=debug,
+        pool_pre_ping=True,
+    )

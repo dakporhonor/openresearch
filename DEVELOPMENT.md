@@ -47,6 +47,38 @@ docker compose ps
 
 The connection URL is configured with `DATABASE_URL` in `.env`. The example values are for local development only; use a different password for any shared or deployed environment.
 
+The Database migration is run using alembic. Some useful commands are:
+
+- Generate migration from model metadata
+
+```bash
+uv run alembic revision --autogenerate -m "create research project tables"
+ ```
+
+- Apply migrations
+
+```bash
+uv run alembic upgrade head
+ ```
+
+- Check current database migration version
+
+```bash
+uv run alembic current
+ ```
+
+- View migration history
+
+```bash
+uv run alembic history
+ ```
+
+- Roll back one migration
+
+```bash
+uv run alembic downgrade -1
+ ```
+
 Start the development server:
 
 ```bash
