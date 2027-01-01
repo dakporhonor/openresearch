@@ -1,7 +1,5 @@
-from sqlalchemy import URL, Engine
+from sqlalchemy import Engine, URL
 from sqlmodel import create_engine
-
-# ensure the models are imported before the create_db_and_tables() method runs
 
 
 def create_database_engine(url: URL | str, debug: bool = False) -> Engine:
@@ -10,4 +8,3 @@ def create_database_engine(url: URL | str, debug: bool = False) -> Engine:
         echo=debug,
         pool_pre_ping=True,
     )
-
